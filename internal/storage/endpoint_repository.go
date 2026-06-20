@@ -43,12 +43,13 @@ func (r *PostgresEndpointRepository) Get(ctx context.Context, id uuid.UUID) (dom
 	return endpoint, nil
 }
 
-func (r *PostgresEndpointRepository) List(ctx context.Context) ([]domain.Endpoint, error) {
+func (r *PostgresEndpointRepository) List(ctx context.Context, limit, offset int) ([]domain.Endpoint, error) {
 	rows, err := r.db.Query(ctx, `
 		SELECT id, name, url, interval_seconds, enabled
 		FROM endpoints
 		ORDER BY name, id
-	`)
+		LIMIT $1 OFFSET $2
+	`, limit, offset)
 	if err != nil {
 		return nil, err
 	}

@@ -12,7 +12,7 @@ import (
 type EndpointRepository interface {
 	Create(ctx context.Context, endpoint domain.Endpoint) error
 	Get(ctx context.Context, id uuid.UUID) (domain.Endpoint, error)
-	List(ctx context.Context) ([]domain.Endpoint, error)
+	List(ctx context.Context, limit, offset int) ([]domain.Endpoint, error)
 }
 
 type CheckResultRepository interface {

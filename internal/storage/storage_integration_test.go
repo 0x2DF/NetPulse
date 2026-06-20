@@ -63,12 +63,20 @@ func TestEndpointRepository(t *testing.T) {
 		t.Fatalf("Get() = %+v, want %+v", got, endpoint)
 	}
 
-	endpoints, err := repo.List(ctx)
+	endpoints, err := repo.List(ctx, 10, 0)
 	if err != nil {
 		t.Fatalf("List() returned error: %v", err)
 	}
 	if len(endpoints) != 1 || endpoints[0] != endpoint {
 		t.Fatalf("List() = %+v, want one endpoint %+v", endpoints, endpoint)
+	}
+
+	endpoints, err = repo.List(ctx, 1, 1)
+	if err != nil {
+		t.Fatalf("List() with offset returned error: %v", err)
+	}
+	if len(endpoints) != 0 {
+		t.Fatalf("List() with offset = %+v, want none", endpoints)
 	}
 
 	_, err = repo.Get(ctx, uuid.New())
