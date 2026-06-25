@@ -2,6 +2,7 @@ package monitoring
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"time"
 
@@ -45,7 +46,11 @@ func (c *HTTPChecker) Check(ctx context.Context, endpoint domain.Endpoint) domai
 	if err != nil {
 		return result
 	}
-	defer resp.Body.Close()
+	defer func() {
+		if err := resp.Body.Close(); err != nil {
+			log.Printf("Error closing response body: %v", err)
+		}
+	}()
 
 	statusCode := resp.StatusCode
 	result.StatusCode = &statusCode
